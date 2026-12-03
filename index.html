@@ -1,0 +1,129 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Escalas mayores · Musicala</title><style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --ink: #281746;
+  --muted: #5f4f75;
+  --panel: #ffffff;
+  --line: #e4d9f2;
+  --violet: #6940bf;
+  --pink: #ac246a;
+  --mint: #137960;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 0%, #f0dfff, transparent 42rem), #faf7ff;
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main { max-width: 1120px; margin: auto; padding: 28px; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(22px, 5vw, 56px);
+  margin-bottom: 18px;
+  border: 1px solid #e5caef;
+  border-radius: 28px;
+  background: linear-gradient(115deg, #efe5ff 15%, #f4e6ff 72%, #ffe3f0);
+}
+header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40% -20% -50% 35%;
+  transform: rotate(-24deg);
+  background: repeating-linear-gradient(transparent 0 17px, #7a489333 17px 18px);
+  mask-image: linear-gradient(90deg, transparent, black 45%);
+}
+header img { width: clamp(65px, 12vw, 112px); height: auto; border-radius: 15px; }
+.eyebrow { color: var(--pink); font-size: .73rem; font-weight: 750; letter-spacing: .11em; }
+h1 { font-size: clamp(2rem, 6.4vw, 4.7rem); line-height: 1.02; margin: 8px 0 12px; letter-spacing: -.055em; }
+h2 { font-size: clamp(1.18rem, 2.6vw, 1.55rem); margin: 0 0 10px; letter-spacing: -.025em; }
+p { margin: 8px 0; }
+small, .muted { color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: clamp(15px, 3vw, 28px); margin-bottom: 16px; }
+.hero { background: linear-gradient(115deg, #f6f0ff, var(--panel)); }
+#summary { margin-top: 12px; font-weight: 650; }
+button, select, input { font: inherit; accent-color: var(--violet); }
+button, select {
+  border: 1px solid #d6c4eb;
+  border-radius: 12px;
+  padding: 9px 13px;
+  background: #fdfaff;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 650;
+}
+button:hover, select:hover { border-color: var(--violet); }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+button.active, .primary { background: var(--violet); border-color: var(--violet); color: #ffffff; }
+.tabs, .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls label, .practice label { display: inline-flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.controls label { padding: 4px 6px; }
+.scale { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.note { display: grid; gap: 1px; min-width: 0; padding: 10px 2px; text-align: center; }
+.note b { font: 750 clamp(1.3rem, 4vw, 2.15rem)/1.2 ui-monospace, Consolas, monospace; color: var(--violet); }
+.note:first-child b, .note:last-child b { color: var(--pink); }
+.note small { font-size: .69rem; }
+.note.active :is(b, small) { color: inherit; }
+#explain { margin-top: 12px; padding: 9px 12px; background: #f5edff; border-left: 2px solid var(--violet); border-radius: 4px 10px 10px 4px; }
+.board {
+  display: grid;
+  grid-template-columns: 76px repeat(5, minmax(0, 1fr));
+  margin-top: 16px;
+  border: 1px solid #dacbea;
+  border-radius: 14px;
+  background: repeating-linear-gradient(2deg, #91549a0a 0 1px, transparent 1px 8px), linear-gradient(105deg, #f3e8fa, #fff1ee);
+}
+.cell {
+  position: relative;
+  min-height: 49px;
+  border: 0;
+  border-right: 2px solid #977eaaa0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  font-size: .85rem;
+}
+.cell:nth-child(6n) { border-right: 0; }
+.cell.string:hover { background: #9858c51c; }
+.cell.string:focus-visible { z-index: 2; outline-offset: -3px; }
+.cell.string::before { content: ''; position: absolute; inset: 50% 0 auto; height: var(--thick); background: #947ba0; pointer-events: none; }
+.cell span { z-index: 1; background: #fffaff; color: #735e85; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; }
+.cell.in span { background: var(--violet); color: #ffffff; }
+.cell.root span { background: var(--pink); color: #ffffff; }
+.cell.current span { outline: 2px solid var(--mint); outline-offset: 2px; }
+.label { min-height: 33px; background: #f7efff; border: 0; font-size: .75rem; color: var(--muted); }
+.label:first-child { border-radius: 13px 0 0; }
+.label:nth-child(6) { border-radius: 0 13px 0 0; }
+.label:nth-last-child(6) { border-radius: 0 0 0 13px; }
+.open { border-right: 4px solid #a082b7; background: #fffaffbc; }
+.legend { display: flex; gap: 8px 18px; flex-wrap: wrap; color: var(--muted); font-size: .82rem; margin-top: 13px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.root { background: var(--pink); }
+.dot.in { background: var(--violet); }
+.dot.current { border: 2px solid var(--mint); }
+.practice { background: linear-gradient(115deg, #fff3f8, var(--panel)); }
+.practice label { margin-top: 8px; font-weight: 650; }
+input[type=range] { width: clamp(92px, 20vw, 145px); }
+footer { text-align: center; padding: 12px; color: var(--muted); font-size: .8rem; }
+@media (max-width: 650px) {
+  main { padding: 12px; }
+  header { gap: 10px; border-radius: 21px; }
+  .scale { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .board { grid-template-columns: 46px repeat(5, minmax(0, 1fr)); }
+  .cell.string { min-height: 44px; }
+  .cell span { width: 27px; height: 27px; }
+}
+</style></head><body><main><header><div><div class="eyebrow">MUSICALA / LABORATORIO DE GUITARRA</div><h1>Escalas mayores</h1><div class="muted">Primera posición · Notación numérica</div></div><img src="logo.png" alt="Musicala"></header><section class="panel hero"><h2>Elige tu escala</h2><div class="tabs" id="tabs"></div><p id="summary"></p><small class="muted">Todas las escalas mayores siguen el patrón: tono · tono · semitono · tono · tono · tono · semitono.</small></section><section class="panel"><h2>Lee y escucha</h2><p class="muted">El primer número indica la cuerda; el segundo, el traste. 0 significa cuerda al aire.</p><div class="scale" id="sequence"></div><div class="controls"><button class="primary" id="play">▶ Reproducir</button><button id="stop">■ Detener</button><select id="direction" aria-label="Dirección"><option value="up">Ascendente</option><option value="down">Descendente</option><option value="both">Ida y vuelta</option></select><label>Tempo <input id="tempo" type="range" min="40" max="160" value="80"> <b id="bpm">80</b> BPM</label><label><input type="checkbox" id="hide"> Ocultar notas</label></div><p id="explain" aria-live="polite" class="muted">Toca cualquier número para escucharlo y ubicarlo en el diapasón.</p></section><section class="panel"><h2>Encuentra las notas en tu guitarra</h2><p class="muted">La primera cuerda (Mi agudo) está arriba. Puedes tocar cualquier posición.</p><div class="board" id="board"></div><div class="legend"><span><i class="dot root"></i>Tónica</span><span><i class="dot in"></i>Posición de la escala</span><span><i class="dot current"></i>Nota seleccionada</span></div></section><section class="panel practice"><h2>Practica con tu guitarra</h2><p>Primero lee los números en voz alta. Luego toca cada nota lentamente, escuchando que suene limpia. Finalmente, intenta subir y bajar sin mirar.</p><p><b>Ejemplo: 53</b> = quinta cuerda, tercer traste. <b>40</b> = cuarta cuerda al aire.</p><label><input type="checkbox" id="metro"> Activar metrónomo</label><p class="muted">Una nota por pulso. El metrónomo usa el tempo elegido arriba.</p></section><footer>Musicala · Aprender, explorar, crear · imusicala.com</footer></main><script>
+const scales=[['Do','Do Re Mi Fa Sol La Si Do','53 40 42 43 30 32 20 21'],['Sol','Sol La Si Do Re Mi Fa# Sol','30 32 20 21 23 10 12 13'],['Re','Re Mi Fa# Sol La Si Do# Re','40 42 44 30 32 20 22 23'],['La','La Si Do# Re Mi Fa# Sol# La','50 52 54 40 42 44 31 32'],['Mi','Mi Fa# Sol# La Si Do# Re# Mi','60 62 64 50 52 54 41 42']].map(([name,notes,codes])=>({name,notes:notes.split(' '),codes:codes.split(' ')}));const $=id=>document.getElementById(id), tuning=[0,64,59,55,50,45,40],names=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];let chosen=0,current='',audio,timer=null,metroTimer=null;const scale=()=>scales[chosen];function sound(code,click=false){try{audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type=click?'sine':'triangle';o.frequency.value=click?1000:440*2**((tuning[+code[0]]+ +code[1]-69)/12);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.18,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+(click?.075:.48));o.connect(g).connect(audio.destination);o.start(t);o.stop(t+(click?.08:.5))}catch(e){$('explain').textContent='El audio no está disponible en este navegador.'}}function mark(code){current=code;document.querySelectorAll('[data-code]').forEach(b=>{b.classList.toggle(b.classList.contains('note')?'active':'current',b.dataset.code===code)});const n=names[(tuning[+code[0]]+ +code[1])%12];$('explain').textContent=`${code} · cuerda ${code[0]} · ${code[1]==='0'?'al aire':'traste '+code[1]}${$('hide').checked?'':' · '+n}`}
+function render(){const s=scale();$('tabs').innerHTML=scales.map((x,i)=>`<button class="${i===chosen?'active':''}" data-i="${i}">${x.name} mayor</button>`).join('');$('summary').textContent=`${s.name} mayor · ${s.notes.filter(n=>n.includes('#')).length} sostenidos · 8 notas (una octava)`;$('sequence').innerHTML=s.codes.map((c,i)=>`<button class="note" data-code="${c}"><small>Grado ${i+1}</small><b>${c}</b><span>${$('hide').checked?'•••':s.notes[i]}</span></button>`).join('');let h='<div class="cell label">Cuerda</div>';for(let f=0;f<5;f++)h+=`<div class="cell label">${f===0?'Aire':f}</div>`;for(let k=1;k<=6;k++){h+=`<div class="cell label">${k} · ${names[tuning[k]%12]}</div>`;for(let f=0;f<5;f++){let c=''+k+f,idx=s.codes.indexOf(c);h+=`<button class="cell string ${f===0?'open':''} ${idx>=0?'in':''} ${idx===0||idx===7?'root':''}" style="--thick:${1+k*.25}px" data-code="${c}" aria-label="Cuerda ${k}, traste ${f}"><span>${idx>=0?c:'·'}</span></button>`}}$('board').innerHTML=h;if(current)mark(current)}function stop(){clearTimeout(timer);timer=null;$('play').textContent='▶ Reproducir'}function tap(code){sound(code);mark(code)}
+$('tabs').onclick=e=>{if(e.target.dataset.i===undefined)return;stop();chosen=+e.target.dataset.i;current='';render();$('explain').textContent='Selecciona una posición para escucharla.'};$('sequence').onclick=e=>{const b=e.target.closest('[data-code]');if(b){stop();tap(b.dataset.code)}};$('board').onclick=e=>{const b=e.target.closest('[data-code]');if(b){stop();tap(b.dataset.code)}};$('hide').onchange=render;$('play').onclick=()=>{stop();let seq=[...scale().codes];if($('direction').value==='down')seq.reverse();if($('direction').value==='both')seq.push(...seq.slice(0,-1).reverse());let i=0;$('play').textContent='Reproduciendo…';function next(){if(i>=seq.length){stop();return}tap(seq[i++]);timer=setTimeout(next,60000/+$('tempo').value)}next()};$('stop').onclick=stop;function metro(){clearInterval(metroTimer);if($('metro').checked){sound('10',true);metroTimer=setInterval(()=>sound('10',true),60000/+$('tempo').value)}}$('metro').onchange=metro;$('tempo').oninput=()=>{$('bpm').textContent=$('tempo').value;metro()};render();
+</script></body></html>

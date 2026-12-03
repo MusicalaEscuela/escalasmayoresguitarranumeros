@@ -1,0 +1,3 @@
+ESCALAS MAYORES · MUSICALA
+Descomprime toda la carpeta y abre index.html en Chrome, Edge o Firefox. No requiere internet ni instalación. Para publicar, sube index.html y logo.png juntos a tu hosting estático.
+Las cinco secuencias provienen del PDF Escalas Mayores (notación númerica) (1).pdf. Afinación estándar EADGBE. Audio sintetizado mediante Web Audio; no usa micrófono.
